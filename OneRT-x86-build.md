@@ -5,6 +5,7 @@ $ cp Makefile.template Makefile
 $ make all
 ```
 
+# Problem Solving
 ## Not Found Boost library
 ### problem
 ```bash
