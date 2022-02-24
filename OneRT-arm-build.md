@@ -40,6 +40,7 @@ docker pull nnfw/one-devtools:bionic
 
 ## Download a rootfs for odroid-xu4
 ```bash
+cd ${ONE_REPO}
 mkdir -p ci_prepare/rootfs
 wget -nv http://nnfw.mooo.com/archive/rootfs/rootfs_arm_ubuntu_bionic_20201006.tar.gz -O ci_prepare/rootfs.tar.gz
 tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
