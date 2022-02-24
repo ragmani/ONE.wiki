@@ -26,7 +26,7 @@ sudo apt-get -y install docker-ce docker-ce-cli containerd.io
 ## Set your ubuntu user as `docker` group
 ```bash
 sudo usermod -aG docker $USER
-# You have to reboot your ubuntu machine to use docker as a non-root user.
+# You have to reboot your ubuntu machine to enable a non-root user to use docker.
 ```
 
 ## Download a rootfs for odroid-xu4
