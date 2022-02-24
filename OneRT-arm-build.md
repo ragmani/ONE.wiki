@@ -1,32 +1,43 @@
+## Remove docker-io
+If your ubuntu machine's version is 18.04 you have to remove docker-io.
+```bash
+sudo apt-get -y remove docker docker-engine docker.io containerd runc
+```
+
 ## Install docker-ce
 ```bash
-# Install docker-ce
-$ sudo apt-get update
-$ sudo apt-get -y install \
-    apt-transport-https \
-    ca-certificates \
-    curl \
-    gnupg-agent \
-    software-properties-common
+sudo apt-get update
+sudo apt-get -y install \
+  apt-transport-https \
+  ca-certificates \
+  curl \
+  gnupg-agent \
+  software-properties-common
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 arch=$(dpkg --print-architecture)
 sudo add-apt-repository \
-   "deb [arch=${arch}] https://download.docker.com/linux/ubuntu \
-   $(lsb_release -cs) \
-   stable"
+  "deb [arch=${arch}] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) \
+  stable"
 sudo apt-get update
 sudo apt-get -y install docker-ce docker-ce-cli containerd.io
 ```
 
+## Set your ubuntu user as `docker` group
+```bash
+sudo usermod -aG docker $USER
+# You have to reboot your ubuntu machine to use docker as a non-root user.
+```
+
 ## Download a rootfs for odroid-xu4
 ```bash
-$ mkdir -p ci_prepare/rootfs
-$ wget -nv http://npuci.mooo.com/archive/rootfs/rootfs_arm_ubuntu_bionic_20201006.tar.gz -O ci_prepare/rootfs.tar.gz
-$ tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
+mkdir -p ci_prepare/rootfs
+wget -nv http://npuci.mooo.com/archive/rootfs/rootfs_arm_ubuntu_bionic_20201006.tar.gz -O ci_prepare/rootfs.tar.gz
+tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 ```
 
 ## Build OneRT on a docker container.
-$ ROOTFS_DIR="${WORKSPACE}/ci_prepare/rootfs/arm" \
+ROOTFS_DIR="${WORKSPACE}/ci_prepare/rootfs/arm" \
   EXTERNAL_DOWNLOAD_SERVER=$ART_REPO_RES/sources \
   DOCKER_IMAGE_NAME="nnfw/one-devtools:bionic" \
   EXTERNAL_VOLUME="nnfw-${EXECUTOR_NUMBER}-externals" \
