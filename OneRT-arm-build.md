@@ -25,7 +25,10 @@ sudo apt-get -y install docker-ce docker-ce-cli containerd.io
 
 ## Set your ubuntu user as `docker` group
 ```bash
+sudo groupadd docker
 sudo usermod -aG docker $USER
+sudo chown "$USER":"$USER" ~/.docker -R
+sudo chmod g+rwx ~/.docker -R
 # You have to reboot your ubuntu machine to enable a non-root user to use docker.
 ```
 
@@ -36,10 +39,17 @@ wget -nv http://npuci.mooo.com/archive/rootfs/rootfs_arm_ubuntu_bionic_20201006.
 tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 ```
 
+## Docker proxy
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+```
+
 ## Build OneRT on a docker container.
-ROOTFS_DIR="${WORKSPACE}/ci_prepare/rootfs/arm" \
+```bash
+ROOTFS_DIR="${ONE_REPO}/ci_prepare/rootfs/arm" \
   EXTERNAL_DOWNLOAD_SERVER=$ART_REPO_RES/sources \
   DOCKER_IMAGE_NAME="nnfw/one-devtools:bionic" \
-  EXTERNAL_VOLUME="nnfw-${EXECUTOR_NUMBER}-externals" \
   DOCKER_ENV_VARS=" -e NPROCS=4" \
   ./infra/scripts/docker_build_cross_arm_runtime.sh
+```
