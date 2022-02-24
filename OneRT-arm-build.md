@@ -41,6 +41,8 @@ tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 
 ## Docker proxy
 ```bash
+sudo mkdir -p /etc/systemd/system/docker.service.d
+
 sudo systemctl daemon-reload
 sudo systemctl restart docker
 ```
