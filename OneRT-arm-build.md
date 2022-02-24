@@ -1,4 +1,4 @@
-# 
+# Prerequisites
 ## Remove docker-io
 If your ubuntu machine's version is 18.04 you have to remove docker-io.
 ```bash
@@ -45,6 +45,8 @@ wget -nv http://nnfw.mooo.com/archive/rootfs/rootfs_arm_ubuntu_bionic_20201006.t
 tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 ```
 
+# Build
+
 ## Build OneRT on a docker container.
 ```bash
 ROOTFS_DIR="${ONE_REPO}/ci_prepare/rootfs/arm" \
@@ -53,3 +55,5 @@ ROOTFS_DIR="${ONE_REPO}/ci_prepare/rootfs/arm" \
   DOCKER_ENV_VARS=" -e NPROCS=4" \
   ./infra/scripts/docker_build_cross_arm_runtime.sh
 ```
+
+## Build without docker
