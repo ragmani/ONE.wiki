@@ -49,7 +49,8 @@ tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 
 ## Build OneRT on a docker container.
 ```bash
-ROOTFS_DIR="${ONE_REPO}/ci_prepare/rootfs/arm" \
+cd ${ONE_REPO}
+ROOTFS_DIR="$(pwd)/ci_prepare/rootfs/arm" \
   EXTERNAL_DOWNLOAD_SERVER=http://nnfw.mooo.com/archive/sources \
   DOCKER_IMAGE_NAME="nnfw/one-devtools:bionic" \
   DOCKER_ENV_VARS=" -e NPROCS=4" \
