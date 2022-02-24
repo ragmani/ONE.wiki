@@ -48,7 +48,7 @@ tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 
 # Build
 
-## Build OneRT on a docker container.
+## Build OneRT on a docker container of `nnfw/one-devtools` image.
 ```bash
 cd ${ONE_REPO}
 ROOTFS_DIR="$(pwd)/ci_prepare/rootfs/arm" \
