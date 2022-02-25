@@ -31,7 +31,7 @@ sudo groupadd docker
 sudo usermod -aG docker $USER
 sudo chown "$USER":"$USER" ~/.docker -R
 sudo chmod g+rwx ~/.docker -R
-# You have to reboot your ubuntu machine to enable a non-root user to use docker.
+# You have to reboot your ubuntu machine to enable non-root users to use docker.
 ```
 
 ## Pull 'one-devtools' docker image
