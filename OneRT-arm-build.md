@@ -51,11 +51,17 @@ tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 ## Build OneRT on a docker container of docker image `nnfw/one-devtools`.
 ```bash
 cd ${ONE_REPO}
-ROOTFS_DIR="$(pwd)/ci_prepare/rootfs/arm" \
-  EXTERNAL_DOWNLOAD_SERVER=http://nnfw.mooo.com/archive/sources \
-  DOCKER_IMAGE_NAME="nnfw/one-devtools:bionic" \
-  DOCKER_ENV_VARS=" -e NPROCS=4" \
-  ./infra/scripts/docker_build_cross_arm_runtime.sh
+DOCKER_IMAGE_NAME="nnfw/one-devtools:bionic"
+DOCKER_VOLUMES+=" -v $(pwd)/ci_prepare/rootfs/arm:/opt/rootfs"
+DOCKER_ENV_VARS+=" -e ROOTFS_DIR=/opt/rootfs"
+DOCKER_ENV_VARS+=" -e TARGET_ARCH=armv7l"
+DOCKER_ENV_VARS+=" -e CROSS_BUILD=1"
+DOCKER_ENV_VARS+=" -e NPROCS=4"
+DOCKER_ENV_VARS+=" -e BUILD_TYPE=Debug"
+export DOCKER_ENV_VARS
+export DOCKER_VOLUMESC
+MD="cp -nv Makefile.template Makefile && make all"
+./nnfw docker-run bash -c "$CMD"
 ```
 
 ## Build without docker
