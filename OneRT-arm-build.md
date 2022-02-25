@@ -90,4 +90,4 @@ MD="cp -nv Makefile.template Makefile && make all"
 ```
 
 ## Build without docker
-Refer to docs/howto/how-to-cross-build-runtime-for-aarch64.md
+Refer to docs/howto/how-to-cross-build-runtime-for-arm.md and docs/howto/how-to-cross-build-runtime-for-aarch64.md
