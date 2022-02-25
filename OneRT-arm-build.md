@@ -25,7 +25,7 @@ sudo apt-get update
 sudo apt-get -y install docker-ce docker-ce-cli containerd.io
 ```
 
-## Set your ubuntu user as `docker` group to use docker as nonroot-user
+## Set your ubuntu user as `docker` group to use docker as a non-root user
 ```bash
 sudo groupadd docker
 sudo usermod -aG docker $USER
