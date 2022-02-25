@@ -6,8 +6,8 @@ sudo apt-get -y remove docker docker-engine docker.io containerd runc
 ```
 
 ## Install docker-ce
-```bash
 If docker is not installed you have to install docker.
+```bash
 sudo apt-get update
 sudo apt-get -y install \
   apt-transport-https \
