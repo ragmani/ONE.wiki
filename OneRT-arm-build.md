@@ -7,6 +7,7 @@ sudo apt-get -y remove docker docker-engine docker.io containerd runc
 
 ## Install docker-ce
 ```bash
+If docker is not installed you have to install docker.
 sudo apt-get update
 sudo apt-get -y install \
   apt-transport-https \
@@ -37,8 +38,8 @@ sudo chmod g+rwx ~/.docker -R
 ```bash
 docker pull nnfw/one-devtools:bionic
 ```
-
-## Download a rootfs for odroid-xu4
+## Download rootfs
+### Download a rootfs for armv7l
 ```bash
 cd ${ONE_REPO}
 mkdir -p ci_prepare/rootfs
@@ -46,15 +47,39 @@ wget -nv http://nnfw.mooo.com/archive/rootfs/rootfs_arm_ubuntu_bionic_20201006.t
 tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
 ```
 
-# Build
+### Download a rootfs for aarch64
+```bash
+cd ${ONE_REPO}
+mkdir -p ci_prepare/rootfs
+wget -nv http://nnfw.mooo.com/archive/rootfs/rootfs_aarch64_ubuntu_bionic_20200520.tar.gz -O ci_prepare/rootfs.tar.gz
+tar -zxf ci_prepare/rootfs.tar.gz -C ci_prepare/rootfs/
+```
 
-## Build OneRT on a docker container of docker image `nnfw/one-devtools`.
+# Build
+## Build OneRT with docker
+### Build OneRT for odroid-nu4 with docker.
 ```bash
 cd ${ONE_REPO}
 DOCKER_IMAGE_NAME="nnfw/one-devtools:bionic"
 DOCKER_VOLUMES+=" -v $(pwd)/ci_prepare/rootfs/arm:/opt/rootfs"
 DOCKER_ENV_VARS+=" -e ROOTFS_DIR=/opt/rootfs"
 DOCKER_ENV_VARS+=" -e TARGET_ARCH=armv7l"
+DOCKER_ENV_VARS+=" -e CROSS_BUILD=1"
+DOCKER_ENV_VARS+=" -e NPROCS=4"
+DOCKER_ENV_VARS+=" -e BUILD_TYPE=Debug"
+export DOCKER_ENV_VARS
+export DOCKER_VOLUMESC
+MD="cp -nv Makefile.template Makefile && make all"
+./nnfw docker-run bash -c "$CMD"
+```
+
+### Build OneRT for odroid-n2 with docker.
+```bash
+cd ${ONE_REPO}
+DOCKER_IMAGE_NAME="nnfw/one-devtools:bionic"
+DOCKER_VOLUMES+=" -v $(pwd)/ci_prepare/rootfs/aarch64:/opt/rootfs"
+DOCKER_ENV_VARS+=" -e ROOTFS_DIR=/opt/rootfs"
+DOCKER_ENV_VARS+=" -e TARGET_ARCH=aarch64"
 DOCKER_ENV_VARS+=" -e CROSS_BUILD=1"
 DOCKER_ENV_VARS+=" -e NPROCS=4"
 DOCKER_ENV_VARS+=" -e BUILD_TYPE=Debug"
